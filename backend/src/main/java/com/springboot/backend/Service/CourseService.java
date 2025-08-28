@@ -2,7 +2,9 @@ package com.springboot.backend.Service;
 
 import java.util.*;
 import com.springboot.backend.Model.Course;
+import com.springboot.backend.Model.Instructor;
 import com.springboot.backend.Repository.CourseRepository;
+import com.springboot.backend.Repository.InstructorRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -10,6 +12,9 @@ import org.springframework.stereotype.Service;
 public class CourseService {
 	@Autowired
 	private CourseRepository courseRepository;
+	
+	@Autowired
+	private InstructorRepository instructorRepository;
 
 	public List<Course> getAllCourses() {
 		return courseRepository.findAll();
@@ -30,7 +35,15 @@ public class CourseService {
 			Course course = optionalCourse.get();
 			course.setTitle(updatedCourse.getTitle());
 			course.setDescription(updatedCourse.getDescription());
-			course.setInstructor(updatedCourse.getInstructor());
+			
+			if (updatedCourse.getInstructor() != null && updatedCourse.getInstructor().getId() != null) {
+				Instructor instructor = instructorRepository.findById(updatedCourse.getInstructor().getId())
+					.orElseThrow(() -> new RuntimeException("Instructor not found with id: " + updatedCourse.getInstructor().getId()));
+				course.setInstructor(instructor);
+			} else {
+				course.setInstructor(null);
+			}
+			
 			return courseRepository.save(course);
 		}
 		return null;

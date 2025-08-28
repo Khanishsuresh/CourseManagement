@@ -4,8 +4,7 @@ import com.springboot.backend.Model.Enrollment;
 import com.springboot.backend.Service.EnrollmentService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 
 @RestController
 @RequestMapping("/api/enrollments")
@@ -26,7 +25,9 @@ public class EnrollmentController {
 
 	@PostMapping
 	public Enrollment enrollStudent(@RequestBody Enrollment enrollment) {
-		return enrollmentService.enrollStudent(enrollment.getStudent(), enrollment.getCourse());
+		Long studentId = enrollment.getStudent().getId();
+		Long courseId = enrollment.getCourse().getId();
+		return enrollmentService.enrollStudent(studentId, courseId);
 	}
 
 	@PutMapping("/{id}")
